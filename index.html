@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absensi Pramuka Praskhor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Halaman Login -->
+    <div id="login-page" class="container">
+        <div class="illustration">
+            <img src="https://via.placeholder.com/200x150?text=Pramuka+Illustration" alt="Ilustrasi Pramuka">
+            <h1>Absensi Pramuka Praskhor</h1>
+            <p>Aplikasi absensi digital untuk siswa, guru, dan admin.</p>
+        </div>
+        <div class="card">
+            <h2>Login</h2>
+            <form id="login-form">
+                <label for="username">Username:</label>
+                <input type="text" id="username" required style="width: 100%; padding: 10px; margin: 10px 0; border-radius: 5px; border: 1px solid #ccc;">
+                <label for="password">Password:</label>
+                <input type="password" id="password" required style="width: 100%; padding: 10px; margin: 10px 0; border-radius: 5px; border: 1px solid #ccc;">
+                <label for="role">Role:</label>
+                <select id="role" required style="width: 100%; padding: 10px; margin: 10px 0; border-radius: 5px; border: 1px solid #ccc;">
+                    <option value="">Pilih Role</option>
+                    <option value="siswa">Siswa</option>
+                    <option value="guru">Guru</option>
+                    <option value="admin">Admin</option>
+                </select>
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard Siswa -->
+    <div id="siswa-dashboard" class="container hidden">
+        <header>
+            <h1>Dashboard Siswa</h1>
+            <button class="btn btn-warning" onclick="showSettings()">Pengaturan Akun</button>
+            <button class="btn btn-info" onclick="showHelp()">Bantuan</button>
+        </header>
+        <div class="card">
+            <h2>Absensi Hari Ini</h2>
+            <button class="btn btn-success" id="absen-masuk">Absen Masuk</button>
+            <button class="btn btn-danger" id="absen-pulang">Absen Pulang</button>
+        </div>
+        <div class="card">
+            <h2>Kalender Kehadiran</h2>
+            <div class="calendar" id="calendar"></div>
+        </div>
+        <div class="card">
+            <h2>Status Kehadiran</h2>
+            <p>Status: <span id="status">Belum Absen</span></p>
+        </div>
+        <div class="card">
+            <h2>Riwayat Absensi</h2>
+            <ul id="riwayat">
+                <li>1 Januari 2023: Hadir</li>
+                <li>2 Januari 2023: Izin</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Dashboard Guru -->
+    <div id="guru-dashboard" class="container hidden">
+        <header>
+            <h1>Dashboard Guru</h1>
+            <button class="btn btn-warning" onclick="showSettings()">Pengaturan Akun</button>
+            <button class="btn btn-info" onclick="showHelp()">Bantuan</button>
+        </header>
+        <div class="card">
+            <h2>Daftar Siswa Kelas 1A</h2>
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr>
+                        <th>Nama</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="daftar-siswa">
+                    <tr>
+                        <td>Ahmad</td>
+                        <td id="status-ahmad">Belum</td>
+                        <td>
+                            <button class="btn btn-success" onclick="setStatus('ahmad', 'Hadir')">Hadir</button>
+                            <button class="btn btn-warning" onclick="setStatus('ahmad', 'Izin')">Izin</button>
+                            <button class="btn btn-danger" onclick="setStatus('ahmad', 'Sakit')">Sakit</button>
+                            <button class="btn btn-secondary" onclick="setStatus('ahmad', 'Alpha')">Alpha</button>
+                        </td>
+                    </tr>
+                    <!-- Tambahkan lebih banyak siswa -->
+                </tbody>
+            </table>
+            <button class="btn btn-primary" onclick="printRekap()">Cetak Rekap</button>
+        </div>
+    </div>
+
+    <!-- Dashboard Admin -->
+    <div id="admin-dashboard" class="container hidden">
+        <header>
+            <h1>Dashboard Admin</h1>
+            <button class="btn btn-warning" onclick="showSettings()">Pengaturan Akun</button>
+            <button class="btn btn-info" onclick="showHelp()">Bantuan</button>
+        </header>
+        <div class="card">
+            <h2>Statistik Kehadiran</h2>
+            <p>Total Siswa: 100</p>
+            <p>Hadir: 90%</p>
+            <p>Izin: 5%</p>
+            <p>Sakit: 3%</p>
+            <p>Alpha: 2%</p>
+        </div>
+        <div class="card">
+            <h2>Semua Data</h2>
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr>
+                        <th>Kelas</th>
+                        <th>Siswa</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1A</td><td>Ahmad</td><td>Hadir</td></tr>
+                    <!-- Tambahkan data -->
+                </tbody>
+            </table>
+            <button class="btn btn-primary" onclick="exportPDF()">Ekspor PDF</button>
+            <button class="btn btn-success" onclick="exportExcel()">Ekspor Excel</button>
+        </div>
+    </div>
+
+    <!-- Modal Pengaturan -->
+    <div id="settings-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('settings-modal')">&times;</span>
+            <h2>Pengaturan Akun</h2>
+            <form>
+                <label>Nama:</label>
+                <input type="text" value="Nama Anda" style="width: 100%; padding: 10px; margin: 10px 0;">
+                <label>Email:</label>
+                <input type="email" value="email@example.com" style="width: 100%; padding: 10px; margin: 10px 0;">
+                <button type="submit" class="btn btn-primary">Simpan</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Bantuan -->
+    <div id="help-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('help-modal')">&times;</span>
+            <h2>Bantuan</h2>
+            <p>Tutorial video:</p>
+            <iframe width="100%" height="315" src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allowfullscreen></iframe>
+            <p>FAQ: Bagaimana cara absen? Klik tombol absen masuk atau pulang.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
